@@ -1,0 +1,93 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Elegant serif for headings, refined sans for body */
+  --font-heading: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), 'Geist Mono Fallback';
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  /* Brand-specific accent tokens */
+  --color-gold: var(--gold);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+/*
+ * Ms. Embellish Prints palette
+ * Primary: mauve / dusty rose. Neutrals: cream + charcoal. Accent: deep rose + soft gold.
+ * 5 colors total, kept consistent across the site.
+ */
+:root {
+  color-scheme: light;
+  --v0-probe-token: 42px;
+  --background: #fcf8f5; /* warm cream */
+  --foreground: #2e2429; /* charcoal */
+  --card: #ffffff;
+  --card-foreground: #2e2429;
+  --popover: #ffffff;
+  --popover-foreground: #2e2429;
+  --primary: #c77b9c; /* mauve / dusty rose */
+  --primary-foreground: #ffffff;
+  --secondary: #f4e5ec; /* soft blush */
+  --secondary-foreground: #6b4456;
+  --muted: #f5ecef;
+  --muted-foreground: #8a7079;
+  --accent: #a85a7d; /* deep rose */
+  --accent-foreground: #ffffff;
+  --gold: #c9a66b; /* soft gold flourish accent */
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #ecdce3;
+  --input: #ecdce3;
+  --ring: #c77b9c;
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  /* Letter-spaced small-caps label, matching the EMBELLISH PRINTS wordmark */
+  .tracking-label {
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+}
+
